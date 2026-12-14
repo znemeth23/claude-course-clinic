@@ -13,8 +13,8 @@ const STATIC_FILES = {
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
   '/script.js': ['script.js', 'text/javascript; charset=utf-8']
 };
-const OPEN_TIME = new Date('2026-12-10T10:00:00+01:00');
-const CLOSED_TIME = new Date('2026-12-10T20:00:00+01:00');
+const OPEN_TIME = new Date('2026-12-10T10:00:00-05:00');  //changed to reflect clinic time zone
+const CLOSED_TIME = new Date('2026-12-10T20:00:00-05:00');
 
 let server;
 let baseURL;
