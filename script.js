@@ -3,13 +3,13 @@
 
   const API_URL = '/api/wait-times';
   const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
-  const CLINIC_TIME_ZONE = 'Europe/Budapest';
+  const CLINIC_TIME_ZONE = 'America/New_York';
   const OPENING_HOUR = 8;
   const CLOSING_HOUR = 18;
   const STORAGE_KEY = 'pittClinicLastWaitTime';
 
   const MESSAGES = {
-    closed: 'The clinic is currently closed. Opening hours: 8:00–18:00.',
+    closed: 'The clinic is currently closed. Opening hours: 8:00-18:00.',
     stale: 'Data may be outdated. We could not reach the clinic system, so this is the last known wait time.',
     noData: 'The current wait time is not available right now. Please try again later.'
   };
