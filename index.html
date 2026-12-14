@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Pitt Clinic – Current wait time</title>
+  <meta name="description" content="Current estimated wait time at The Pitt Clinic reception, updated every 5 minutes.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>The Pitt Clinic</h1>
+  </header>
+
+  <main id="main" class="container">
+    <section class="wait-card" aria-labelledby="wait-heading">
+      <h2 id="wait-heading" class="wait-heading">Current estimated wait time at reception</h2>
+
+      <div id="wait-live" aria-live="polite" aria-atomic="true">
+        <span class="visually-hidden">Current estimated wait time:</span>
+        <p id="wait-time" class="wait-time">Loading…</p>
+      </div>
+
+      <p class="last-synced">Last synced: <time id="last-synced">not yet synced</time></p>
+
+      <p id="status-message" class="status-message" role="status"></p>
+
+      <noscript>
+        <p class="status-message status-message--warning">This page needs JavaScript enabled to show the current wait time.</p>
+      </noscript>
+    </section>
+
+    <aside class="notices" aria-label="Important information">
+      <p>This wait time is an estimate, not an exact value.</p>
+      <p>This applies to clinic reception. Individual department wait times may differ.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Opening hours: 8:00–18:00. This page refreshes automatically every 5 minutes.</p>
+  </footer>
+</body>
+</html>
