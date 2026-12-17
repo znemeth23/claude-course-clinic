@@ -80,6 +80,7 @@ test('has no horizontal overflow or accessibility violations on a small phone', 
   await expect(page.locator('#wait-time')).toHaveText('2 hours 55 minutes');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
+  await expect(page.locator('.site-footer')).toBeInViewport({ ratio: 1 });
 
   await expectNoA11yViolations(page);
 });
