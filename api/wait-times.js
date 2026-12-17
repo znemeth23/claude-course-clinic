@@ -1,5 +1,5 @@
 const CLINIC_API_URL = 'https://api.thepittclinic.example/v1/reception/wait-time';
-const EDGE_CACHE_SECONDS = 300;
+const EDGE_CACHE_SECONDS = 240;
 const FALLBACK_CACHE_SECONDS = 30;
 const MAX_MOCK_MINUTES = 180;
 const MOCK_STEP_MINUTES = 5;
@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       res,
       200,
       { ...lastKnown, stale: false },
-      `public, max-age=0, s-maxage=${EDGE_CACHE_SECONDS}, stale-while-revalidate=60, stale-if-error=86400`
+      `public, max-age=0, s-maxage=${EDGE_CACHE_SECONDS}, stale-if-error=86400`
     );
   } catch (err) {
     console.error('Failed to get wait time from clinic API', err);

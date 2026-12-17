@@ -50,6 +50,15 @@ async function expectNoA11yViolations(page) {
   expect(results.violations).toEqual([]);
 }
 
+test('edge cache expires before the 5-minute client refresh', async () => {
+  const headers = {};
+  await handler({ method: 'GET' }, { setHeader: (key, value) => { headers[key] = value; }, end: () => {} });
+
+  const sMaxAge = Number(/s-maxage=(\d+)/.exec(headers['Cache-Control'])[1]);
+  expect(sMaxAge).toBeLessThan(300);
+  expect(headers['Cache-Control']).not.toContain('stale-while-revalidate');
+});
+
 function mockApi(page, body) {
   return page.route('**/api/wait-times', (route) => route.fulfill({ json: body }));
 }
