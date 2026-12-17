@@ -166,6 +166,11 @@ body {
   margin: 0;
 }
 
+.site-footer .ai-disclaimer {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
 @media (min-height: 30em) {
   .site-footer {
     position: sticky;
